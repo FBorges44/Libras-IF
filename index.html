@@ -1,82 +1,172 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dicionário Visual de Libras - IFPI</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://pbs.twimg.com/profile_images/438771627854024704/Az4OY07a_400x400.png">
+    <title>Dicionário Visual de Libras - IFPI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/d5ab856058.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <div class="welcome-screen">
+    <div id="accessibility-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <div class="video-container">
+                <video id="intro-video" controls autoplay>
+                    <source src="videos/boas-vindas.mp4" type="video/mp4">
+                    Seu navegador não suporta o elemento de vídeo.
+                </video>
+            </div>
+            <h2>Boas-vindas ao Dicionário Visual de Libras!</h2>
+            <p>Assista ao nosso guia de acessibilidade em Libras para aprender a usar o site.</p>
+        </div>
+    </div>
     
-    <!-- Header -->
-    <header class="header">
-      <div class="container">
-        <div class="header-content">
-          <i data-lucide="graduation-cap" class="icon green"></i>
-          <h1>Instituto Federal do Piauí - IFPI</h1>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main -->
-    <main class="container main">
-      
-      <!-- Card Principal -->
-      <div class="card main-card">
-        <div class="card-header">
-          <div class="icon-wrapper">
-            <i data-lucide="languages" class="icon big gradient"></i>
-          </div>
-          <span class="badge">Trabalho Prático Acadêmico</span>
-          <h2 class="title">Dicionário Visual de Libras</h2>
-          <p class="subtitle">
-            Uma plataforma educativa para o aprendizado da Língua Brasileira de Sinais 
-            através de vídeos demonstrativos interativos
-          </p>
-        </div>
-
-        <div class="card-content">
-          <!-- Equipe -->
-          <div class="team">
-            <h3>Desenvolvido por Alunos da Turma 726</h3>
-            <div class="team-text">
-              <p>
-                Este projeto representa o esforço conjunto dos estudantes do curso de Desenvolvimento de Sistemas 
-                do IFPI, aplicando conhecimentos em tecnologias web, design de interface e desenvolvimento 
-                de soluções educativas acessíveis.
-              </p>
+    <div id="video-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-video-modal" class="close-btn">&times;</button>
+            <div class="video-container">
+                <div id="video-player-container">
+                    <!-- Aqui será inserido o vídeo ou iframe -->
+                </div>
             </div>
-            <div class="badges">
-              <span class="badge blue">HTML</span>
-              <span class="badge blue">CSS</span>
-              <span class="badge blue">JavaScript</span>
-              <span class="badge orange">Acessibilidade</span>
-            </div>
-          </div>
-
-          <!-- Botões -->
-          <div class="cta">
-            <a href="https://www.ines.gov.br/dicionario-de-libras/"class="btn green-blue">
-              <span class="btn-icon">ABC</span>
-              Alfabeto em Libras
-              <i data-lucide="arrow-right"></i>
-            </a>
-
-            <a href="Dicionario/dicionario.html" class="btn blue-purple">
-              <i data-lucide="book-open"></i>
-              Dicionário de Palavras
-              <i data-lucide="arrow-right"></i>
-            </a>
-          </div>
+            <h2 id="video-title"></h2>
         </div>
-      </div>
-    </main>
-  </div>
+    </div>
 
-  <script>
-    lucide.createIcons();
-  </script>
+    <button id="show-modal-btn" class="btn small accessibility-btn">
+        <i class="fa-solid fa-hands fa-flip-horizontal"></i> Acessibilidade
+    </button>
+    <div class="welcome-screen">
+        <header>
+            <nav class="navbar">
+                <img src="https://pbs.twimg.com/profile_images/438771627854024704/Az4OY07a_400x400.png" alt="Logomarca IFPI" class="style-img-logo">
+                <h1>Instituto Federal do Piauí</h1>
+                <button id="theme-toggle" class="btn small theme-toggle-btn">
+                    <span class="icon light-icon"><i class="fa-solid fa-sun"></i></span>
+                    <span class="icon dark-icon"><i class="fa-solid fa-moon"></i></span>
+                </button>
+            </nav>
+        </header>
+
+        <main class="container main">
+            <div class="card main-card">
+                <div class="card-header">
+                    <h2 class="title">Dicionário Visual de Libras</h2>
+                    <p class="subtitle">
+                        Uma plataforma educativa para o aprendizado da Língua Brasileira de Sinais
+                        através de vídeos demonstrativos interativos Colocar o objetivo
+                    </p>
+                </div>
+
+                <div class="card-content">
+                    <div class="team">
+                        <div class="title-infor">
+                            <i class="fa-solid fa-hands fa-bounce fa-2xl"></i>
+                            <h3>Projeto desenvolvido por Alunos da Turma 726 de Computação</h3>
+                        </div>
+                        <div class="team-text">
+                            <p>
+                                Descrição breve do projeto. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quo error beatae repellat praesentium quis aliquid consequuntur iste voluptatem odit mollitia amet odio, quibusdam expedita ad nihil, omnis minima repudiandae. Quis! Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa, impedit ipsum voluptatibus labore nisi eius. Veniam cumque expedita quo. Enim tenetur, voluptatum quam porro assumenda similique est dicta debitis? Aut? Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum repudiandae, error totam explicabo quibusdam aperiam necessitatibus saepe facilis sunt, unde illum temporibus, odit a quaerat odio amet ratione dolorum voluptatum? Lorem ipsum dolor sit, amet consectetur adipisicing elit. Possimus molestiae consequatur voluptatum libero sit neque, porro ad commodi fuga placeat suscipit incidunt perferendis sed iure voluptatibus omnis veniam facere nisi! Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius ea aliquid aperiam necessitatibus ullam doloribus fugit nostrum doloremque. At accusamus nemo neque? Porro nostrum similique quia eum unde ullam ipsa!
+                                <i class="fi fi-sc-graduation-cap"></i>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="cta">
+                        <a href="https://www.ines.gov.br/dicionario-de-libras/" class="btn green-blue">
+                            <span class="btn-icon">ABC</span>
+                            <p>Dicionário da Língua Brasileira de Sinais</p>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card main-card">
+                <div class="card-content">
+                    <h2>Glossário de Computação</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Pesquisar palavra..." id="searchInput">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div id="wordList" class="word-list-container">
+                    <div class="word-card" data-video-src="midia/a.mp4" data-word-name="Computador" data-youtube-id="A8ee4457t4Q">
+                            <img src="imagens/computacao.jpg" alt="Ícone de Computador">
+                            <p>Computador</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Teclado">
+                            <img src="imagens/teclado.jpg" alt="Ícone de Teclado">
+                            <p>Teclado</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Mouse">
+                            <img src="imagens/mouse.png" alt="Ícone de Mouse">
+                            <p>Mouse</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Aprendizagem de máquina">
+                            <img src="imagens/aprendizagemdemaquina.png" alt="Ícone de Aprendizagem de Máquina">
+                            <p>Aprendizagem de máquina</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Software">
+                            <img src="imagens/software.png" alt="Ícone de Software">
+                            <p>Software</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Backend">
+                            <img src="imagens/backend.png" alt="Ícone de Backend">
+                            <p>Backend</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Frontend">
+                            <img src="imagens/front-end.png" alt="Ícone de Frontend">
+                            <p>Frontend</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Desenvolvedor">
+                            <img src="imagens/desenvolvedor.png" alt="Ícone de Desenvolvedor">
+                            <p>Desenvolvedor</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Apple">
+                            <img src="imagens/apple.png" alt="Ícone de Apple">
+                            <p>Apple</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Notebook">
+                            <img src="imagens/notebook.png" alt="Ícone de Notebook">
+                            <p>Notebook</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Processador">
+                            <img src="imagens/processador.png" alt="Ícone de Processador">
+                            <p>Processador</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Python">
+                            <img src="imagens/python.png" alt="Ícone de Python">
+                            <p>Python</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="JavaScript">
+                            <img src="imagens/javascript.png" alt="Ícone de JavaScript">
+                            <p>JavaScript</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="Java">
+                            <img src="imagens/java.png" alt="Ícone de Java">
+                            <p>Java</p>
+                        </div>
+                        <div class="word-card" data-video-src="videos/palavras/familia.mp4" data-word-name="TypeScript">
+                            <img src="imagens/typescript.png" alt="Ícone de TypeScript">
+                            <p>TypeScript</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
 </body>
 </html>
